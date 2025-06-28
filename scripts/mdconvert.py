@@ -32,6 +32,7 @@ import speech_recognition as sr
 from bs4 import BeautifulSoup
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api.formatters import SRTFormatter
+from security import safe_command
 
 
 class _CustomMarkdownify(markdownify.MarkdownConverter):
@@ -509,7 +510,7 @@ class MediaConverter(DocumentConverter):
             return None
         else:
             try:
-                result = subprocess.run([exiftool, "-json", local_path], capture_output=True, text=True).stdout
+                result = safe_command.run(subprocess.run, [exiftool, "-json", local_path], capture_output=True, text=True).stdout
                 return json.loads(result)[0]
             except Exception:
                 return None
