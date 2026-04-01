@@ -7,7 +7,7 @@ markdownify==1.1.0
 pandas==2.2.3
 pathvalidate==3.2.3
 pdfminer==20191125
-Pillow==11.2.1
+Pillow==12.1.1
 puremagic==1.28
 pydub==0.25.1
 pytubefix==8.12.3
